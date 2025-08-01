@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Pedido de Desculpas</title>
+<style>
+  body {
+    margin: 0; padding: 0;
+    background-color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+    height: 100vh;
+    user-select: none;
+  }
+
+  .emoji-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .emoji-bg span {
+    position: absolute;
+    font-size: 12px;
+    opacity: 0.07;
+    user-select: none;
+    color: black;
+    filter: grayscale(40%);
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 50px 20px;
+  }
+
+  h1 {
+    font-size: 26px;
+    color: #222;
+  }
+
+  button {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0,123,255,0.4);
+    transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+
+  #step2, #step3 {
+    display: none;
+    margin-top: 30px;
+  }
+
+  #copied {
+    color: green;
+    margin-top: 12px;
+    font-weight: bold;
+  }
+
+  #msgCopiar {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+
+<div class="emoji-bg" id="emoji-bg"></div>
+
+<div class="container">
+  <button id="btnStart">Aperte Aqui</button>
+
+  <div id="step2">
+    <h1>Você machucou os sentimentos do Gugu 🥺</h1>
+    <p id="msgCopiar"><strong>Copie a mensagem abaixo:</strong></p>
+    <p id="mensagem">Desculpas, meu bem 😔 isso não vai se repetir!</p>
+    <button id="btnCopy">Copiar mensagem</button>
+    <div id="copied"></div>
+  </div>
+
+  <div id="step3">
+    <button id="btnLink">Cole o pedido de desculpas AQUI</button>
+  </div>
+</div>
+
+<script>
+  const emojiBg = document.getElementById('emoji-bg');
+  const cols = 15;
+  const rows = 10;
+  const cellWidth = window.innerWidth / cols;
+  const cellHeight = window.innerHeight / rows;
+
+  for(let row=0; row < rows; row++){
+    for(let col=0; col < cols; col++){
+      const span = document.createElement('span');
+      span.textContent = '🥺';
+      const offsetX = Math.random() * (cellWidth - 15) + 5;
+      const offsetY = Math.random() * (cellHeight - 15) + 5;
+      span.style.left = (col * cellWidth + offsetX) + 'px';
+      span.style.top = (row * cellHeight + offsetY) + 'px';
+      span.style.fontSize = (Math.random() * 8 + 8) + 'px';
+      span.style.opacity = 0.05 + Math.random() * 0.07;
+      emojiBg.appendChild(span);
+    }
+  }
+
+  // Botões e fluxo
+  const btnStart = document.getElementById('btnStart');
+  const step2 = document.getElementById('step2');
+  const btnCopy = document.getElementById('btnCopy');
+  const copied = document.getElementById('copied');
+  const step3 = document.getElementById('step3');
+  const btnLink = document.getElementById('btnLink');
+
+  btnStart.addEventListener('click', () => {
+    btnStart.style.display = 'none';
+    step2.style.display = 'block';
+  });
+
+  btnCopy.addEventListener('click', () => {
+    const texto = document.getElementById('mensagem').innerText;
+    navigator.clipboard.writeText(texto).then(() => {
+      copied.innerText = 'Mensagem copiada com sucesso!';
+      step3.style.display = 'block';
+    });
+  });
+
+  btnLink.addEventListener('click', () => {
+    window.open('https://ig.me/m/guxtaz_l', '_blank');
+  });
+</script>
+
+</body>
+</html>
